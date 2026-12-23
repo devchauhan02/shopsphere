@@ -19,13 +19,14 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+      start_period: 10s
 
   backend:
     build: ./backend
     container_name: shopsphere-api
     restart: unless-stopped
     environment:
-      NODE_ENV: development
+      NODE_ENV: production
       PORT: 4000
       DB_HOST: db
       DB_PORT: 3306
@@ -47,7 +48,8 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - backend
+      backend:
+        condition: service_started
 
 volumes:
   mysql_data:
